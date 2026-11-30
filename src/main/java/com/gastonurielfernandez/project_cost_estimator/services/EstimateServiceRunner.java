@@ -3,18 +3,18 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-package services;
+package com.gastonurielfernandez.project_cost_estimator.services;
 
-import entities.Estimate;
-import entities.EstimateItem;
+import com.gastonurielfernandez.project_cost_estimator.entities.Estimate;
+import com.gastonurielfernandez.project_cost_estimator.entities.EstimateItem;
 import java.lang.reflect.Proxy;
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import repositories.EstimateItemRepository;
-import repositories.EstimateRepository;
+import com.gastonurielfernandez.project_cost_estimator.repositories.EstimateItemRepository;
+import com.gastonurielfernandez.project_cost_estimator.repositories.EstimateRepository;
 
 /**
  * Prueba manual rápida de {@link EstimateService} usando proxies para repositorios Spring Data.

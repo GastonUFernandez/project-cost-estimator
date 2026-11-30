@@ -3,16 +3,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-package services;
-import entities.Estimate;
-import entities.EstimateItem;
+package com.gastonurielfernandez.project_cost_estimator.services;
+import com.gastonurielfernandez.project_cost_estimator.entities.Estimate;
+import com.gastonurielfernandez.project_cost_estimator.entities.EstimateItem;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import repositories.EstimateItemRepository;
-import repositories.EstimateRepository;
+import com.gastonurielfernandez.project_cost_estimator.repositories.EstimateItemRepository;
+import com.gastonurielfernandez.project_cost_estimator.repositories.EstimateRepository;
 /**
  *
  * @author Gastón Uriel Fernández

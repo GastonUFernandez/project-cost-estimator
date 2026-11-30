@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-package entities;
+package com.gastonurielfernandez.project_cost_estimator.entities;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 /**

@@ -3,8 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-package repositories;
-import entities.Estimate;
+package com.gastonurielfernandez.project_cost_estimator.repositories;
+import com.gastonurielfernandez.project_cost_estimator.entities.Estimate;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
