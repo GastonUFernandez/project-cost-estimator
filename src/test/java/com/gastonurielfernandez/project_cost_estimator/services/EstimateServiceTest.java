@@ -135,4 +135,27 @@ class EstimateServiceTest {
         assertThrows(IllegalArgumentException.class, () -> estimateService.recalculateEstimate(1L));
         verify(estimateRepository, never()).save(any());
     }
+    
+    @Test
+    void recalculateEstimate_withNullMarginAndDiscount_defaultsFinalPriceToTotalCost() {
+        Estimate estimate = new Estimate();
+        estimate.setId(1L);
+        estimate.setMargin_porcentage(null);
+        estimate.setApplied_discount(null);
+
+        EstimateItem item = new EstimateItem();
+        item.setEstimatedHours(new BigDecimal("10"));
+        item.setAppliedHourlyCost(new BigDecimal("50"));
+
+        when(estimateRepository.findById(1L)).thenReturn(Optional.of(estimate));
+        when(estimateItemRepository.findByEstimateId(1L)).thenReturn(List.of(item));
+        when(estimateRepository.save(any(Estimate.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        Estimate result = estimateService.recalculateEstimate(1L);
+
+        assertEquals(new BigDecimal("10.00"), result.getTotalHours());
+        assertEquals(new BigDecimal("500.00"), result.getTotalCost());
+        assertEquals(new BigDecimal("500.00"), result.getFinal_price());
+        verify(estimateRepository).save(estimate);
+    }
 }
